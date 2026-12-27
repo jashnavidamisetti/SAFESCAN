@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#0F172A] transition-colors duration-300 dark:bg-[#070B14] dark:text-slate-100;
+  }
+}
+
+/* Marquee pause on hover */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Premium grid backdrop */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+/* Laser scan overlay glow */
+.laser-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #2563EB, #10B981, #2563EB, transparent);
+  box-shadow: 0 0 18px 4px rgba(16, 185, 129, 0.55), 0 0 36px 8px rgba(37, 99, 235, 0.35);
+  animation: scan 1.4s ease-in-out infinite;
+}
+
+.laser-trail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
+  transform: translateY(-100%);
+  background: linear-gradient(180deg, transparent, rgba(37, 99, 235, 0.14), rgba(16, 185, 129, 0.22));
+}
+
+/* Highlight mark styling */
+mark.trap-danger {
+  @apply rounded-md bg-red-100 px-1.5 py-0.5 font-semibold text-red-900 underline decoration-red-400 decoration-2 underline-offset-2 transition-all hover:bg-red-200 dark:bg-red-500/25 dark:text-red-200 dark:decoration-red-400;
+}
+
+mark.trap-warning {
+  @apply rounded-md bg-amber-100 px-1.5 py-0.5 font-semibold text-amber-900 underline decoration-amber-400 decoration-2 underline-offset-2 transition-all hover:bg-amber-200 dark:bg-amber-500/25 dark:text-amber-200 dark:decoration-amber-400;
+}
